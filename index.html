@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Power Bank 5000mAh - اطلب الآن</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2937; padding: 14px; }
+    .container { max-width: 520px; margin: auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .header { background: #0f766e; color: #fff; text-align: center; padding: 14px; }
+    .header h1 { margin: 0; font-size: 20px; }
+    .header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
+    .gallery img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; border: 1px solid #e5e7eb; }
+    .content { padding: 0 16px 20px; }
+    .price-box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 14px; }
+    .price-box .main-price { font-size: 26px; font-weight: 800; color: #065f46; }
+    .price-box .sub { font-size: 13px; color: #047857; margin-top: 4px; }
+    .features { background: #f9fafb; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px; line-height: 1.8; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; margin-top: 10px; }
+    input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 14px; background: #fff; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #0f766e; }
+    .summary { background: #f3f4f6; border-radius: 10px; padding: 12px; margin-top: 16px; font-size: 14px; }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .summary-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 17px; color: #0f766e; border-top: 1px dashed #9ca3af; padding-top: 8px; margin-top: 6px; }
+    button { width: 100%; margin-top: 16px; padding: 14px; background: #0f766e; color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; }
+    button:hover { background: #115e59; }
+    button:disabled { background: #9ca3af; cursor: not-allowed; }
+    .msg { display: none; margin-top: 14px; padding: 12px; border-radius: 10px; text-align: center; font-weight: 700; font-size: 14px; }
+    .msg.success { background: #dcfce7; color: #166534; }
+    .msg.error { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>باور بانك ميني 5000mAh</h1>
+      <p>حجم صغير، عملي في الجيب، ويشحن هاتفك في أي مكان</p>
+    </div>
+
+    <div class="gallery">
+      <img src="HUGG.jpg" alt="Mini Power Bank 5000mAh" />
+      <img src="HUGG2.jpg" alt="Mini Power Bank with cable" />
+    </div>
+
+    <div class="content">
+      <div class="price-box">
+        <div class="main-price">3000 دج</div>
+        <div class="sub">التوصيل متوفر لجميع الولايات (69 ولاية) • الدفع عند الاستلام</div>
+      </div>
+
+      <div class="features">
+        ✅ سعة 5000mAh مثالية للاستعمال اليومي والسفر<br>
+        ✅ تصميم صغير وخفيف بدون خيوط طويلة مزعجة<br>
+        ✅ مؤشر LED لعرض نسبة البطارية المتبقية<br>
+        ✅ مرفق بكابل الشحن في العلبة
+      </div>
+
+      <form id="orderForm">
+        <label>الاسم واللقب</label>
+        <input type="text" id="fullName" placeholder="مثال: محمد بن علي" required />
+
+        <label>رقم الهاتف</label>
+        <input type="tel" id="phone" placeholder="مثال: 0660000000" required />
+
+        <label>الولاية</label>
+        <select id="wilaya" required>
+          <option value="">-- اختر الولاية --</option>
+        </select>
+
+        <label>نوع التوصيل</label>
+        <select id="deliveryType" required>
+          <option value="office">توصيل للمكتب (Stop Desk) - 300 دج</option>
+          <option value="home">توصيل لباب الدار - 550 دج</option>
+        </select>
+
+        <label>العنوان / البلدية</label>
+        <textarea id="address" rows="2" placeholder="اكتب البلدية والعنوان بدقة..." required></textarea>
+
+        <label>الكمية</label>
+        <select id="qty">
+          <option value="1">1 قطعة</option>
+          <option value="2">2 قطع</option>
+          <option value="3">3 قطع</option>
+        </select>
+
+        <div class="summary">
+          <div class="summary-row"><span>سعر المنتج:</span><span id="productPrice">3000 دج</span></div>
+          <div class="summary-row"><span>سعر التوصيل:</span><span id="deliveryPrice">300 دج</span></div>
+          <div class="summary-total"><span>المجموع الكلي:</span><span id="totalPrice">3300 دج</span></div>
+        </div>
+
+        <button type="submit" id="submitBtn">تأكيد الطلب الآن</button>
+        <div id="statusMsg" class="msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ====== معلومات البوت تاعك ======
+    const BOT_TOKEN = "9125438083:AAEmFfsZfq53z4lxOroYF4m8ATcuuH7wCtc";
+    const CHAT_ID = "6578805495";
+    // ================================
+
+    const PRODUCT_PRICE = 3000;
+    const OFFICE_PRICE = 300;
+    const HOME_PRICE = 550;
+
+    // قائمة 69 ولاية
+    const wilayas = [
+      "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة",
+      "06 - بجاية", "07 - بسكرة", "08 - بشار", "09 - البليدة", "10 - البويرة",
+      "11 - تمنراست", "12 - تبسة", "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو",
+      "16 - الجزائر", "17 - الجلفة", "18 - جيجل", "19 - سطيف", "20 - سعيدة",
+      "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة", "25 - قسنطينة",
+      "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة",
+      "31 - وهران", "32 - البيض", "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس",
+      "36 - الطارف", "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة",
+      "41 - سوق أهراس", "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة",
+      "46 - عين تموشنت", "47 - غرداية", "48 - غليزان", "49 - تيميمون", "50 - برج باجي مختار",
+      "51 - أولاد جلال", "52 - بني عباس", "53 - عين صالح", "54 - عين قزام", "55 - تقرت",
+      "56 - جانت", "57 - المغير", "58 - المنيعة",
+      "59 - آفلو", "60 - بريكة", "61 - القنطرة", "62 - بئر العاتر", "63 - العريشة",
+      "64 - قصر الشلالة", "65 - عين وسارة", "66 - مسعد", "67 - قصر البخاري", "68 - بوسعادة", "69 - الأبيض سيدي الشيخ"
+    ];
+
+    const wilayaSelect = document.getElementById("wilaya");
+    wilayas.forEach(w => {
+      const opt = document.createElement("option");
+      opt.value = w;
+      opt.textContent = w;
+      wilayaSelect.appendChild(opt);
+    });
+
+    const deliveryTypeEl = document.getElementById("deliveryType");
+    const qtyEl = document.getElementById("qty");
+    const productPriceEl = document.getElementById("productPrice");
+    const deliveryPriceEl = document.getElementById("deliveryPrice");
+    const totalPriceEl = document.getElementById("totalPrice");
+
+    function updateTotal() {
+      const qty = parseInt(qtyEl.value, 10);
+      const delivery = deliveryTypeEl.value === "office" ? OFFICE_PRICE : HOME_PRICE;
+      const subtotal = PRODUCT_PRICE * qty;
+      const total = subtotal + delivery;
+
+      productPriceEl.textContent = subtotal + " دج";
+      deliveryPriceEl.textContent = delivery + " دج";
+      totalPriceEl.textContent = total + " دج";
+    }
+
+    deliveryTypeEl.addEventListener("change", updateTotal);
+    qtyEl.addEventListener("change", updateTotal);
+    updateTotal();
+
+    document.getElementById("orderForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const msg = document.getElementById("statusMsg");
+
+      const name = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const wilaya = wilayaSelect.value;
+      const deliveryLabel = deliveryTypeEl.value === "office" ? "للمكتب (Stop Desk)" : "لباب الدار";
+      const address = document.getElementById("address").value.trim();
+      const qty = parseInt(qtyEl.value, 10);
+      const deliveryPrice = deliveryTypeEl.value === "office" ? OFFICE_PRICE : HOME_PRICE;
+      const total = (PRODUCT_PRICE * qty) + deliveryPrice;
+
+      const text =
+        `🛒 *طلب جديد - Mini Power Bank 5000mAh*\n\n` +
+        `👤 *الاسم واللقب:* ${name}\n` +
+        `📞 *الهاتف:* ${phone}\n` +
+        `📍 *الولاية:* ${wilaya}\n` +
+        `🚚 *التوصيل:* ${deliveryLabel} (${deliveryPrice} دج)\n` +
+        `🏠 *العنوان:* ${address}\n` +
+        `📦 *الكمية:* ${qty}\n` +
+        `💰 *المجموع الكلي:* ${total} دج`;
+
+      btn.disabled = true;
+      btn.textContent = "جاري إرسال الطلب...";
+      msg.style.display = "none";
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: text,
+            parse_mode: "Markdown"
+          })
+        });
+
+        if (!res.ok) throw new Error("فشل الإرسال");
+
+        msg.className = "msg success";
+        msg.textContent = "✅ تم استلام طلبك بنجاح! سنتصل بك قريباً لتأكيد الطلب.";
+        msg.style.display = "block";
+        document.getElementById("orderForm").reset();
+        updateTotal();
+      } catch (err) {
+        msg.className = "msg error";
+        msg.textContent = "❌ حدث خطأ أثناء الإرسال. تأكد من الاتصال أو إعدادات البوت.";
+        msg.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "تأكيد الطلب الآن";
+      }
+    });
+  </script>
+</body>
+</html>
+
